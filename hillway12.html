@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hillway Strategies — Decoding the Frontier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1A1A1A;
+    --charcoal-mid: #242424;
+    --charcoal-light: #2E2E2E;
+    --white: #FFFFFF;
+    --off-white: #F5F2EE;
+    --terracotta: #C07040;
+    --terracotta-light: #D4895A;
+    --terracotta-dim: rgba(192,112,64,0.12);
+    --muted: #8A8A8A;
+    --border: rgba(255,255,255,0.08);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── GRID OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(192,112,64,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(192,112,64,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(26,26,26,0.95), transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(26,26,26,0.97);
+    border-bottom-color: var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--terracotta); }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    text-decoration: none;
+    border: 1px solid var(--terracotta);
+    padding: 10px 20px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--terracotta); color: var(--white); }
+
+  /* ─── HERO ─── */
+  #home {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 100px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(192,112,64,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 60%, rgba(192,112,64,0.04) 0%, transparent 60%),
+      linear-gradient(170deg, #1A1A1A 0%, #0E0E0E 100%);
+  }
+
+  /* Geothermal steam lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        105deg,
+        transparent 0px,
+        transparent 60px,
+        rgba(192,112,64,0.025) 60px,
+        rgba(192,112,64,0.025) 61px
+      );
+  }
+
+  .hero-eyebrow {
+    position: relative;
+    z-index: 1;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .hero-headline {
+    position: relative;
+    z-index: 1;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(52px, 7vw, 96px);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    margin-bottom: 40px;
+  }
+  .hero-headline em {
+    font-style: normal;
+    color: var(--terracotta);
+  }
+
+  .hero-sub {
+    position: relative;
+    z-index: 1;
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--terracotta);
+    color: var(--white);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    text-decoration: none;
+    border: 1px solid var(--terracotta);
+    transition: background 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--terracotta-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: rgba(255,255,255,0.6);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 100px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .hero-stat {
+    text-align: right;
+  }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+  .hero-stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    z-index: 1;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .scroll-indicator::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: var(--muted);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleX(0); transform-origin: left; }
+    50% { transform: scaleX(1); }
+  }
+
+  /* ─── PROPOSITION STRIP ─── */
+  .proposition-strip {
+    background: var(--terracotta);
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .proposition-strip p {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .proposition-strip span {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+
+  .section-headline {
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    padding: 120px 60px;
+    background: var(--charcoal);
+  }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 80px;
+    align-items: end;
+  }
+
+  .services-intro {
+    color: rgba(255,255,255,0.55);
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 420px;
+    align-self: end;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--charcoal);
+    padding: 48px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--terracotta);
+    transition: height 0.4s ease;
+  }
+  .service-card:hover { background: var(--charcoal-light); }
+  .service-card:hover::before { height: 100%; }
+
+  .service-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-card-full {
+    grid-column: 1 / -1;
+    background: var(--charcoal-mid);
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card-full::after {
+    content: 'PORTAL';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--terracotta-dim);
+  }
+
+  .portal-indicator {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta);
+    padding: 10px 20px;
+    width: fit-content;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .portal-indicator:hover { background: var(--terracotta-dim); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracotta); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ─── SECTORS ─── */
+  #sectors {
+    padding: 120px 60px;
+    background: #111111;
+  }
+
+  .sectors-header {
+    margin-bottom: 80px;
+    max-width: 600px;
+  }
+  .sectors-header .section-headline { margin-bottom: 24px; }
+  .sectors-header p {
+    color: rgba(255,255,255,0.45);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  .sectors-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .sector-item {
+    background: #111111;
+    padding: 36px 28px;
+    transition: background 0.3s, transform 0.2s;
+    cursor: default;
+    position: relative;
+  }
+  .sector-item:hover {
+    background: #1A1A1A;
+    transform: translateY(-2px);
+    z-index: 2;
+  }
+  .sector-item:hover .sector-arrow { opacity: 1; transform: translateX(0); }
+
+  .sector-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .sector-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+
+  .sector-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .sector-arrow {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--terracotta);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  /* ─── INSIGHTS ─── */
+  #insights {
+    padding: 120px 60px;
+    background: var(--charcoal);
+  }
+
+  .insights-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    margin-top: 80px;
+  }
+
+  .insights-intro p {
+    color: rgba(255,255,255,0.45);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .insights-cta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: gap 0.2s;
+  }
+  .insights-cta:hover { gap: 20px; }
+  .insights-cta::after { content: '→'; }
+
+  .insights-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .insight-item {
+    background: var(--charcoal);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    align-items: center;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .insight-item:hover { background: var(--charcoal-light); }
+
+  .insight-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    border: 1px solid var(--terracotta-dim);
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .insight-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .insight-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 120px 60px;
+    background: #0D0D0D;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'INITIATE';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: var(--serif);
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(192,112,64,0.025);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-left .section-headline { margin-bottom: 24px; }
+  .contact-left .section-headline em {
+    font-style: normal;
+    color: var(--terracotta);
+  }
+
+  .contact-sub {
+    color: rgba(255,255,255,0.45);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 380px;
+  }
+
+  .contact-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-option {
+    background: var(--charcoal-mid);
+    border: 1px solid var(--border);
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none;
+    color: var(--white);
+  }
+  .contact-option:hover {
+    border-color: var(--terracotta);
+    background: var(--terracotta-dim);
+  }
+
+  .contact-option-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .contact-option-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .contact-option-arrow {
+    font-size: 20px;
+    color: var(--terracotta);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--charcoal-mid);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--terracotta);
+  }
+  .form-group textarea { resize: none; height: 100px; }
+  .form-group select option { background: var(--charcoal); }
+
+  .form-submit {
+    background: var(--terracotta);
+    color: var(--white);
+    border: none;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--terracotta-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080808;
+    padding: 60px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 20px;
+    margin-bottom: 16px;
+  }
+  .footer-brand span { color: var(--terracotta); }
+
+  .footer-tagline {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+
+  .footer-address {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .footer-col-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-bottom {
+    background: #080808;
+    padding: 20px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-bottom p {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── HERO ENTRANCE ─── */
+  .hero-eyebrow { animation: fadeUp 0.8s 0.3s both ease; }
+  .hero-headline { animation: fadeUp 0.8s 0.5s both ease; }
+  .hero-sub { animation: fadeUp 0.8s 0.7s both ease; }
+  .hero-actions { animation: fadeUp 0.8s 0.9s both ease; }
+  .hero-stats { animation: fadeIn 0.8s 1.1s both ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    nav, #home, #services, #sectors, #insights, #contact, footer, .footer-bottom {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+    .services-header { grid-template-columns: 1fr; gap: 32px; }
+    .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+    .insights-layout { grid-template-columns: 1fr; gap: 40px; }
+    .contact-layout { grid-template-columns: 1fr; gap: 60px; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .hero-stats { display: none; }
+    .proposition-strip { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    #home { padding: 0 24px 80px; }
+    #services, #sectors, #insights, #contact { padding: 80px 24px; }
+    footer, .footer-bottom { padding-left: 24px; padding-right: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .sectors-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+    .service-card-full { grid-template-columns: 1fr; }
+    .insight-item { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Hillway<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Initiate Strategy</a>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">Nairobi · Nairobi, East Africa</div>
+  <h1 class="hero-headline">
+    Decoding<br>the <em>Frontier.</em><br>Accelerating<br>Global Capital.
+  </h1>
+  <p class="hero-sub">
+    The primary strategic bridge for Multinational Corporations and Global Philanthropic Organizations entering the high-growth markets of East Africa. We turn complex risk into executable opportunity.
+  </p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Request a Sector Playbook</a>
+    <a href="#services" class="btn-ghost">Explore Our Services</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">10</span>
+      <span class="hero-stat-label">Sector Pillars</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5+</span>
+      <span class="hero-stat-label">East African Markets</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">C-Suite</span>
+      <span class="hero-stat-label">Engagement Level</span>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- PROPOSITION STRIP -->
+<div class="proposition-strip">
+  <p>Eliminating the Friction of Entry.</p>
+  <span>Administrative inertia destroys project value. Proactive stewardship from site acquisition to final license.</span>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-headline">Productized<br>Solutions for<br>Critical Markets</h2>
+    </div>
+    <p class="services-intro">
+      Every engagement is structured around one metric: Time to First Dollar for MNCs, Time to First Impact for Philanthropic Organizations. We eliminate the bureaucratic overhang that destroys project value before it is ever realized.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-num">01</span>
+      <h3 class="service-title">Regulatory Concierge</h3>
+      <p class="service-desc">End-to-end management of the licensing, permitting, and Environmental Impact Assessment lifecycle. From application drafting to ministry-level advocacy, we own the process.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-num">02</span>
+      <h3 class="service-title">Market Entry Intelligence</h3>
+      <p class="service-desc">Sector-specific Playbooks detailing the precise roadmap to successful operation — stakeholder maps, regulatory timelines, risk registers, and competitive intelligence.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <span class="service-num">03</span>
+      <h3 class="service-title">Philanthropic Logistics & Compliance</h3>
+      <p class="service-desc">Specialized concierge for high-impact charities: PBO status, tax-exempt registration, import duty waivers for aid, and streamlined government MoUs with line ministries.</p>
+    </div>
+    <div class="service-card-full reveal reveal-delay-4">
+      <div>
+        <span class="service-num">04</span>
+        <h3 class="service-title">One-Stop Dashboard</h3>
+      </div>
+      <p class="service-desc">A secure client portal providing total, real-time transparency on the status of every application, negotiation, and stakeholder interaction. No black boxes. No silence.</p>
+      <div class="portal-indicator">
+        <span class="dot"></span>
+        Portal Access
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORS -->
+<section id="sectors">
+  <div class="sectors-header reveal">
+    <div class="section-label">Focus Areas</div>
+    <h2 class="section-headline">Ten Sector<br>Pillars</h2>
+    <p>Deep regulatory expertise across the verticals that define East Africa's next decade of infrastructure, capital, and impact deployment.</p>
+  </div>
+
+  <div class="sectors-grid">
+    <div class="sector-item reveal">
+      <span class="sector-num">01</span>
+      <h3 class="sector-name">Geothermal & Renewable Energy</h3>
+      <p class="sector-desc">IPP-regulator connection. PPA negotiation. Geothermal licensing through GDC and EPRA.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-1">
+      <span class="sector-num">02</span>
+      <h3 class="sector-name">High-Impact Charities & NGOs</h3>
+      <p class="sector-desc">Bridging global foundations with national ministries. PBO status, MoU structuring, and large-scale intervention de-risking.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-2">
+      <span class="sector-num">03</span>
+      <h3 class="sector-name">Critical Mineral Mining</h3>
+      <p class="sector-desc">Extraction license navigation. Ministry of Mines liaison. Community benefit frameworks and royalty structuring.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-3">
+      <span class="sector-num">04</span>
+      <h3 class="sector-name">FinTech & Payments</h3>
+      <p class="sector-desc">Operating license intermediation with CBK. NCBA/KBA alignment. Remittance and digital credit licensing.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-4">
+      <span class="sector-num">05</span>
+      <h3 class="sector-name">Specialized Healthcare & Pharma</h3>
+      <p class="sector-desc">Local fill-and-finish plant establishment. KEBS and PPB licensing. API import pathway management.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal">
+      <span class="sector-num">06</span>
+      <h3 class="sector-name">LogTech & SEZs</h3>
+      <p class="sector-desc">Customs facilitation and Special Economic Zone designations. KRA liaison and EPZA access structuring.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-1">
+      <span class="sector-num">07</span>
+      <h3 class="sector-name">Carbon Markets & Sequestration</h3>
+      <p class="sector-desc">Linking international carbon buyers with land-use authorities. NEMA and environmental ministry coordination.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-2">
+      <span class="sector-num">08</span>
+      <h3 class="sector-name">AgTech & Large-Scale Farming</h3>
+      <p class="sector-desc">Land tenure navigation. Water rights. Community engagement design and county government relations.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-3">
+      <span class="sector-num">09</span>
+      <h3 class="sector-name">Smart City & Urban Infrastructure</h3>
+      <p class="sector-desc">PPP tender leadership for smart-grid and fiber-optic rollout. County and national ministry alignment.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+    <div class="sector-item reveal reveal-delay-4">
+      <span class="sector-num">10</span>
+      <h3 class="sector-name">EdTech & Skills Certification</h3>
+      <p class="sector-desc">Global accreditation body alignment with Ministry of Education licensing. TVET authority navigation.</p>
+      <span class="sector-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <div class="section-label reveal">Intelligence</div>
+  <h2 class="section-headline reveal reveal-delay-1">Proprietary<br>Regional Intelligence</h2>
+
+  <div class="insights-layout">
+    <div class="insights-intro reveal reveal-delay-2">
+      <p>Our Insights function exists for one purpose: to demonstrate that we understand the terrain before you do. These are not blog posts. They are operational intelligence products, authored for C-suite and Foundation Directors navigating irreversible capital decisions.</p>
+      <a href="#contact" class="insights-cta">Access Full Library</a>
+    </div>
+
+    <div class="insights-list">
+      <div class="insight-item reveal">
+        <span class="insight-tag">White Paper</span>
+        <div>
+          <div class="insight-title">Kenya's Mineral Licensing Overhaul: What MNCs Must Know Before Q4</div>
+          <div class="insight-meta" style="margin-top:6px; font-size:12px; color:var(--muted);">Ministry of Mining · 14 min read</div>
+        </div>
+        <div class="insight-meta">May 2026<br>Restricted</div>
+      </div>
+      <div class="insight-item reveal reveal-delay-1">
+        <span class="insight-tag">Regulatory Brief</span>
+        <div>
+          <div class="insight-title">The PBO Bottleneck: Why Global Foundations Stall at the Final Mile</div>
+          <div class="insight-meta" style="margin-top:6px; font-size:12px; color:var(--muted);">NGO Board · 9 min read</div>
+        </div>
+        <div class="insight-meta">Apr 2026<br>Restricted</div>
+      </div>
+      <div class="insight-item reveal reveal-delay-2">
+        <span class="insight-tag">Sector Forecast</span>
+        <div>
+          <div class="insight-title">East Africa Carbon Markets: The $2B Window and Who Is Positioned to Capture It</div>
+          <div class="insight-meta" style="margin-top:6px; font-size:12px; color:var(--muted);">NEMA · Carbon Markets · 18 min read</div>
+        </div>
+        <div class="insight-meta">Mar 2026<br>Restricted</div>
+      </div>
+      <div class="insight-item reveal reveal-delay-3">
+        <span class="insight-tag">Playbook Preview</span>
+        <div>
+          <div class="insight-title">The FinTech Entry Roadmap: CBK Licensing in 90 Days</div>
+          <div class="insight-meta" style="margin-top:6px; font-size:12px; color:var(--muted);">Central Bank of Kenya · 12 min read</div>
+        </div>
+        <div class="insight-meta">Feb 2026<br>Open</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="contact-left">
+      <div class="section-label reveal">The Gateway</div>
+      <h2 class="section-headline reveal reveal-delay-1">Initiate<br>the <em>Strategy.</em></h2>
+      <p class="contact-sub reveal reveal-delay-2">
+        Select the engagement path that matches your immediate need. All inquiries are handled directly at Principal level. Discretion is a condition of every engagement.
+      </p>
+      <div class="contact-options reveal reveal-delay-3">
+        <a href="mailto:strategy@hillwaystrategies.com" class="contact-option">
+          <div>
+            <div class="contact-option-title">Request a Sector Playbook</div>
+            <div class="contact-option-sub">For MNCs seeking a regulatory roadmap</div>
+          </div>
+          <span class="contact-option-arrow">→</span>
+        </a>
+        <a href="mailto:strategy@hillwaystrategies.com" class="contact-option">
+          <div>
+            <div class="contact-option-title">Schedule a Confidential Briefing</div>
+            <div class="contact-option-sub">For Foundation Directors & C-Suite</div>
+          </div>
+          <span class="contact-option-arrow">→</span>
+        </a>
+        <a href="mailto:strategy@hillwaystrategies.com" class="contact-option">
+          <div>
+            <div class="contact-option-title">Philanthropic Concierge Inquiry</div>
+            <div class="contact-option-sub">PBO status, MoUs, duty waivers</div>
+          </div>
+          <span class="contact-option-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form reveal reveal-delay-2">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Organisation</label>
+        <input type="text" placeholder="MNC, Foundation, or Agency">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@organisation.com">
+      </div>
+      <div class="form-group">
+        <label>Primary Sector Interest</label>
+        <select>
+          <option value="" disabled selected>Select sector</option>
+          <option>Geothermal & Renewable Energy</option>
+          <option>High-Impact Charities & NGOs</option>
+          <option>Critical Mineral Mining</option>
+          <option>FinTech & Payments</option>
+          <option>Specialized Healthcare & Pharma</option>
+          <option>LogTech & SEZs</option>
+          <option>Carbon Markets & Sequestration</option>
+          <option>AgTech & Large-Scale Farming</option>
+          <option>Smart City & Urban Infrastructure</option>
+          <option>EdTech & Skills Certification</option>
+          <option>Multiple Sectors</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Brief on Objective</label>
+        <textarea placeholder="Describe your market entry objective or regulatory challenge in brief."></textarea>
+      </div>
+      <button class="form-submit">Initiate Engagement →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Hillway<span>.</span> Strategies</div>
+    <div class="footer-tagline">Decoding the Frontier.</div>
+    <div class="footer-address">
+      Nairobi, Kenya<br>
+      East Africa Regional HQ<br>
+      <br>
+      strategy@hillwaystrategies.com
+    </div>
+  </div>
+  <div>
+    <div class="footer-col-title">Services</div>
+    <ul class="footer-links">
+      <li><a href="#services">Regulatory Concierge</a></li>
+      <li><a href="#services">Market Entry Intelligence</a></li>
+      <li><a href="#services">Philanthropic Compliance</a></li>
+      <li><a href="#services">Client Portal</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Sectors</div>
+    <ul class="footer-links">
+      <li><a href="#sectors">Energy & Geothermal</a></li>
+      <li><a href="#sectors">Critical Minerals</a></li>
+      <li><a href="#sectors">FinTech & Payments</a></li>
+      <li><a href="#sectors">Charities & NGOs</a></li>
+      <li><a href="#sectors">Carbon Markets</a></li>
+      <li><a href="#sectors">All Ten Pillars</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 Hillway Strategies Ltd. All rights reserved. Nairobi, Kenya.</p>
+  <p>Privacy Policy · Terms of Engagement</p>
+</div>
+
+<script>
+  // Scroll-triggered nav style
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit handler
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    this.textContent = 'Inquiry Received. We will respond within 24hrs.';
+    this.style.background = '#2E5837';
+    this.style.letterSpacing = '0.05em';
+  });
+</script>
+</body>
+</html>
